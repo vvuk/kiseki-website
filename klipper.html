@@ -1,0 +1,244 @@
+<!doctype html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coming from Klipper: Kiseki</title>
+<meta name="description" content="What changes when a Klipper or Kalico user tries Kiseki: what replaces what, how to move a printer over through Katapult, and how to switch back.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e141b">
+<meta property="og:title" content="Coming from Klipper: Kiseki">
+<meta property="og:description" content="What replaces what, how to move a printer over through Katapult, and how to switch back.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="site/img/card.jpg">
+<link rel="icon" type="image/png" href="site/img/favicon.png">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="nav" data-nav>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="site/img/logo.png" alt="" width="34" height="34">Kiseki</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#map">What replaces what</a>
+      <a href="#switch">Moving over</a>
+      <a href="#back">Switching back</a>
+      <a href="#faq">Questions</a>
+      <a href="https://vvuk.github.io/kiseki/user/index.html">Docs</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-small" href="index.html">Overview</a>
+      <a class="btn btn-primary btn-small" href="https://vvuk.github.io/kiseki/user/01-getting-started.html">Get started</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="hero" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Coming from Klipper or Kalico</span>
+      <h1 style="margin-top:18px;font-size:clamp(2.3rem,5vw,3.8rem)">Same idea. <em>Fewer moving parts.</em></h1>
+      <p class="lede">Kiseki splits the work the way Klipper does: a Linux host plans the motion, and the boards carry it out. What changes is everything around that: one project in place of a stack, a config that is checked, firmware that is tracked, and safety rules the boards enforce alone.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#switch">Move a printer over</a>
+        <a class="btn btn-ghost" href="#back">How to switch back</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ map -->
+<section id="map">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">What replaces what</span>
+      <h2>Everything you run today, and its place in Kiseki.</h2>
+    </div>
+    <div class="table-card">
+      <table class="cmp">
+        <thead><tr><th>You have</th><th>In a Klipper setup</th><th>In Kiseki</th></tr></thead>
+        <tbody>
+          <tr><td>Host and firmware</td><td>Klipper or Kalico</td><td><code>ks-printer</code> and firmware built from the same source. A protocol hash in both refuses a mismatch.</td></tr>
+          <tr><td>API server</td><td>Moonraker</td><td>Part of <code>ks-printer</code>: a typed JSON API on a Unix socket and a WebSocket. Nothing to install or connect.</td></tr>
+          <tr><td>Web interface</td><td>Fluidd or Mainsail</td><td>Served by <code>ks-printer</code> on port 8780, with a live monitor and a config editor.</td></tr>
+          <tr><td>Touchscreen</td><td>KlipperScreen</td><td><code>ks-gui</code>, drawn straight to the framebuffer. No desktop or X server.</td></tr>
+          <tr><td>Terminal</td><td>SSH and a text editor</td><td><code>ks tui</code>, a full-screen interface, and <code>ks</code> for scripts.</td></tr>
+          <tr><td>Config</td><td><code>printer.cfg</code>, with chip pin names, and a file for each other component</td><td>One <code>printer.kdl</code>, with the board's own names (<code>main:HE0</code>). Strictly checked: a typo is an error with a suggestion.</td></tr>
+          <tr><td>Calibration results</td><td>Written back into the config by a save command</td><td>Saved at once to a file of their own. Your config is never rewritten.</td></tr>
+          <tr><td>Building firmware</td><td>A build menu filled in per board</td><td><code>ks-fw build</code> takes everything from the board file and your config.</td></tr>
+          <tr><td>Flashing</td><td>A procedure per board, or Katapult's script</td><td><code>ks-fw flash</code> for every board, or the Firmware tab in the browser. It checks the board before and after.</td></tr>
+          <tr><td>An error on a board</td><td>A shutdown, then a firmware restart</td><td>A named fault that latches. Fix the cause and <code>recover</code>.</td></tr>
+          <tr><td>Macros</td><td>Templates in the config</td><td>Macros with typed parameters and expressions, checked when the config loads.</td></tr>
+          <tr><td>Trying a change safely</td><td>On the printer</td><td>On the simulator first: <code>--sim</code> runs your config on simulated boards.</td></tr>
+          <tr><td>Bootloader</td><td>Katapult</td><td>Katapult, the same one. That is what makes switching easy.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:22px;color:var(--muted);font-size:0.95rem">For how the two differ underneath (motion on the wire, the protocol, homing across boards, the algorithms), read <a href="https://vvuk.github.io/kiseki/user/15-compared-with-klipper.html">Kiseki compared with Klipper</a> in the user guide.</p>
+  </div>
+</section>
+
+<!-- ================================================================ switch -->
+<section id="switch" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Moving over</span>
+      <h2>From a Klipper printer to a Kiseki printer.</h2>
+      <p>Kiseki lives in <code>~/kiseki</code>, <code>~/.config/kiseki</code> and <code>~/.local/share/kiseki</code>. It does not touch your Klipper install, your <code>printer.cfg</code> or your web front end. The only thing that changes hands is what runs on each board, and Katapult stays on the board to change it back.</p>
+    </div>
+
+    <div class="prose">
+      <h3 style="margin-top:0">Before you start</h3>
+      <ul>
+        <li><strong>Check your hardware.</strong> Kiseki runs cartesian and CoreXY printers on the boards in <a href="https://vvuk.github.io/kiseki/user/14-hardware-status.html">Hardware status</a>. Read that page: it says which boards and features have run on a real printer.</li>
+        <li><strong>Try the simulator first.</strong> Five minutes on any computer shows you every interface before you flash anything (<a href="https://vvuk.github.io/kiseki/user/01-getting-started.html#a-first-session-on-the-simulator">a first session</a>).</li>
+        <li><strong>Read <a href="https://vvuk.github.io/kiseki/user/02-safety-and-limits.html">Safety and limits</a></strong> before a board running Kiseki drives a heater or a motor. Stay with the printer while it runs.</li>
+      </ul>
+
+      <h3>1. Install Kiseki on the printer's computer</h3>
+      <p>The installer asks whether to install the service (yes) and whether to set up Rust for firmware builds (yes, or build on another computer later).</p>
+      <div class="code"><pre><span class="t">$</span> curl -fsSL https://raw.githubusercontent.com/vvuk/kiseki/main/scripts/install.sh | bash</pre></div>
+
+      <h3>2. Describe your printer</h3>
+      <p>If Kiseki ships a config for your printer, include it and set what belongs to your machine. Otherwise open Setup in the browser and build the config from your main board; a checklist shows what is still missing. Kiseki does not read <code>printer.cfg</code>, but the values in it (rotation distances, currents, limits, thermistor types) carry over one to one.</p>
+      <div class="code">
+        <div class="code-bar"><span>~/.config/kiseki/printer.kdl</span><span>KDL</span></div>
+<pre><span class="k">format-version</span> <span class="n">1</span>
+<span class="k">include</span> <span class="s">"printers/ender3-skr-mini-eddy.kdl"</span>
+<span class="k">device</span> <span class="s">"main"</span> { <span class="k">link</span> <span class="s">"usb"</span> <span class="t">id</span>=<span class="s">"my-ender"</span>; }</pre>
+      </div>
+      <p>Then check it. This opens no device, so run it as often as you like.</p>
+      <div class="code"><pre><span class="t">$</span> ks-printer check</pre></div>
+
+      <h3>3. Stop Klipper's services</h3>
+      <p>Nothing else may hold the boards' serial ports or the CAN interface. Disabling the services keeps them from starting again at the next boot.</p>
+      <div class="code"><pre><span class="t">$</span> sudo systemctl disable --now klipper moonraker</pre></div>
+
+      <h3>4. Flash the boards through Katapult</h3>
+      <p>Put each board into Katapult (a double press of reset, on most boards) and flash it by name. <code>--dry-run</code> first shows what would be built and written.</p>
+      <div class="code"><pre><span class="t">$</span> ks-fw flash --dry-run
+<span class="t">$</span> ks-fw flash --device main --port /dev/serial/by-id/usb-katapult_<span class="d">&lt;...&gt;</span> --yes
+<span class="c"># a toolhead board on CAN, waiting in Katapult</span>
+<span class="t">$</span> ks-fw flash --device toolhead --katapult-uuid <span class="d">&lt;uuid&gt;</span> --yes</pre></div>
+      <p>The flash succeeds only when the board comes back and reports the image just written. From then on, plain <code>ks-fw flash</code> updates every board, with no buttons to press.</p>
+      <p>Two things to know. Your Katapult must be built for the application offset Kiseki uses on that board, and <code>ks-fw</code> refuses an image built for another offset so that it cannot overwrite the bootloader (<a href="https://vvuk.github.io/kiseki/user/05-flashing.html#installing-katapult">the offsets</a>). And a board with no Katapult needs it installed once, or a debug probe (<a href="https://vvuk.github.io/kiseki/user/05-flashing.html#first-flash-from-other-firmware">First flash from other firmware</a>).</p>
+
+      <h3>5. Start Kiseki</h3>
+      <div class="code"><pre><span class="t">$</span> systemctl --user start kiseki
+<span class="t">$</span> sudo loginctl enable-linger $USER   <span class="c"># start at boot, keep running after logout</span>
+<span class="t">$</span> ks status</pre></div>
+      <p>Open <code>http://&lt;printer&gt;:8780/</code>. Set your own password in the config; until you do it is <code>kiseki</code>, and the daemon says so. Then calibrate, home and print: <a href="https://vvuk.github.io/kiseki/user/09-calibration.html">Calibration</a> gives the order.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ back -->
+<section id="back">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Switching back</span>
+      <h2>Klipper is one flash away.</h2>
+      <p>Nothing was removed, so going back is the same move in the other direction. Keep both installed and switch as often as you like.</p>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Stop Kiseki.
+          <div class="code"><pre><span class="t">$</span> systemctl --user disable --now kiseki</pre></div>
+        </li>
+        <li>Send each board to Katapult. A double press of reset works too.
+          <div class="code"><pre><span class="t">$</span> ks-device --serial /dev/serial/by-id/usb-Kiseki_Kiseki_device_<span class="d">&lt;id&gt;</span>-if00 bootloader
+<span class="t">$</span> ks-device --can can0 --id <span class="d">&lt;id&gt;</span> bootloader      <span class="c"># a CAN board</span></pre></div>
+        </li>
+        <li>Flash your Klipper image with Katapult's tool, as you did before.</li>
+        <li>Start Klipper's services again.
+          <div class="code"><pre><span class="t">$</span> sudo systemctl enable --now klipper moonraker</pre></div>
+        </li>
+      </ol>
+      <p>To return to Kiseki later, repeat steps 3 to 5 above. Your <code>printer.kdl</code> and its saved calibration are still there.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ faq -->
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Questions</span>
+      <h2>What Klipper users ask first.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Can I keep Fluidd or Mainsail?</summary>
+        <p>Kiseki has its own web interface and you need no other. If you prefer yours, <code>ks-moonraker</code> serves a Moonraker-compatible API in front of the Kiseki daemon. It is experimental: it has not yet been tried with a real Fluidd or Mainsail session. <a href="https://vvuk.github.io/kiseki/user/16-moonraker-shim.html">Fluidd and Mainsail</a> has the details.</p>
+      </details>
+      <details>
+        <summary>Does my slicer need to change?</summary>
+        <p>No. Kiseki reads ordinary G-code, including the object labels that slicers write for excluding an object. An unknown command stops a print unless it is on a short list of harmless ones, so check your start and end G-code against <a href="https://vvuk.github.io/kiseki/user/11-supported-gcode.html">Supported G-code</a>, and move anything printer-specific into a macro.</p>
+      </details>
+      <details>
+        <summary>What happens to my macros?</summary>
+        <p>They need rewriting. Kiseki's macros have typed parameters and expressions instead of templates, and they are checked when the config loads, so a mistake shows up before a print and not in the middle of one. <a href="https://vvuk.github.io/kiseki/user/12-macros.html">Macros</a> explains the language.</p>
+      </details>
+      <details>
+        <summary>Is my printer supported?</summary>
+        <p>Cartesian and CoreXY printers, on STM32 (G0, F1, F4, H7) and RP2040 boards, over USB and CAN, with TMC2209 and TMC5160 drivers. Deltas are not supported. A board Kiseki has no file for needs one written, which Setup's board editor helps with, as long as its chip is supported. <a href="https://vvuk.github.io/kiseki/user/14-hardware-status.html">Hardware status</a> lists what has run on real hardware.</p>
+      </details>
+      <details>
+        <summary>Does it have input shaping and pressure advance?</summary>
+        <p>Yes: input shaping (<code>zv</code>, <code>mzv</code>, <code>zvd</code>), pressure advance, resonance measurement with an accelerometer, bed mesh, Z tilt and eddy probe homing are all built in. Several of them run only on the simulator so far and have not been proven on a real printer; the status page says which.</p>
+      </details>
+      <details>
+        <summary>Is it ready to replace Klipper on my main printer?</summary>
+        <p>Not yet, if you depend on that printer. Kiseki is young: two printers print with it, and many features are still waiting for their first run on hardware. It is ready for people who enjoy trying new things, on a printer they can watch. That is exactly why switching back is kept easy.</p>
+      </details>
+      <details>
+        <summary>Is Kiseki a fork of Klipper?</summary>
+        <p>No. It is new code, written in Rust without reading Klipper's source or documentation, and released under the Mozilla Public License 2.0. Klipper is the feature baseline: the goal is that a Klipper user misses nothing.</p>
+      </details>
+      <details>
+        <summary>Where do I ask for help?</summary>
+        <p>On the <a href="https://discord.gg/E65Nm6PwWa">Kiseki Discord</a>. Test reports from printers and boards that are not on the list yet are especially welcome.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Start with the simulator.</h2>
+    <p>It takes five minutes, needs no hardware and changes nothing on your printer.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://vvuk.github.io/kiseki/user/01-getting-started.html">Get started</a>
+      <a class="btn btn-ghost" href="index.html">Back to the overview</a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html"><img src="site/img/logo.png" alt="" width="34" height="34">Kiseki</a>
+      <p>3D printer firmware and control software in Rust. Open source under the Mozilla Public License 2.0. Written without reading Klipper's code; not affiliated with the Klipper project.</p>
+    </div>
+    <nav aria-label="Links">
+      <a href="https://vvuk.github.io/kiseki/user/index.html">User guide</a>
+      <a href="https://vvuk.github.io/kiseki/dev/index.html">Developer guide</a>
+      <a href="index.html">Overview</a>
+      <a href="https://vvuk.github.io/kiseki/user/14-hardware-status.html">Hardware status</a>
+      <a href="https://github.com/vvuk/kiseki">GitHub</a>
+      <a href="https://discord.gg/E65Nm6PwWa">Discord</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="site/site.js"></script>
+</body>
+</html>
