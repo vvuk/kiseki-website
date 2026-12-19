@@ -238,12 +238,13 @@
 
     <div class="split">
       <div>
-        <h3>Assemble your printer from boards</h3>
+        <h3>Configure your printer</h3>
         <p>A <em>board file</em> describes one kind of controller board: its chip, which pin leads to which connector, and what sits in between. Kiseki ships board files for boards such as the BTT EBB36, Manta M8P, Octopus and SKR Mini E3. For any other board with a supported chip, write your own, and Setup in the browser helps you do it.</p>
-        <p>Your printer config names its boards, then says what is plugged into each connector, by the names on the board's silkscreen: <code>main:HE0</code>, <code>tool:FAN1</code>. Then it defines what the printer can do: its axes, limits, probe, macros and tuning. Pin numbers, polarities and pull-ups are the board file's business, not yours.</p>
+        <p>Your printer config specifies which boards it has and what is plugged into each connector using the board's silkscreen names: <code>main:HE0</code>, <code>tool:FAN1</code>. Pin numbers, polarities and mandatory pull-ups are the board file's business, not yours.</p>
+        <p>Then it defines what the printer can do: its axes, limits, probe, macros and tuning.</p> 
         <ul class="ticks">
           <li>Start from a config Kiseki ships for your printer, <code>include</code> it, and change or <code>remove</code> any part of it</li>
-          <li>The same files build each board's firmware: chip, clock, pins, link and options. There is no build menu to fill in</li>
+          <li>The same files build each board's firmware: chip, clock, pins, link and options. There is no menuconfig to fill in</li>
         </ul>
         <a class="more" href="https://vvuk.github.io/kiseki/user/03-printer-configuration.html">Printer configuration</a>
       </div>
@@ -332,7 +333,7 @@
     <div class="head">
       <span class="eyebrow">Firmware maintenance</span>
       <h2>Firmware you do not have to think about.</h2>
-      <p>Kiseki builds each board's firmware from your printer config and knows at all times what every board is running. Updating a printer with three boards is one command, or one page in the browser.</p>
+      <p>Kiseki builds each board's firmware from your printer config and knows at all times what every board is running. Updating a printer, whether it has one board to update or five, is one command, or one click in the browser.</p>
     </div>
 
     <div class="split">
@@ -520,8 +521,9 @@ usb-Kiseki_... bootloader
         <div class="chips">
           <span class="chip ok">Sovol Zero</span>
           <span class="chip ok">Ender 3, SKR Mini E3 V3</span>
-          <span class="chip next">Voron Trident, Manta M8P + EBB36</span>
-          <span class="chip next">Sovol SV06 ACE</span>
+          <span class="chip ok">Sovol SV06 ACE</span>
+          <span class="chip ok">Voron Trident, Manta M8P + EBB36</span>
+          <span class="chip next">Sovol SV08 (stock mainboard, Mellow Fly-SHT36)</span>
         </div>
       </div>
       <div class="card">
@@ -530,16 +532,16 @@ usb-Kiseki_... bootloader
         <div class="chips">
           <span class="chip ok">BTT SKR Mini E3 V3.0</span>
           <span class="chip ok">BTT Eddy USB</span>
-          <span class="chip ok">Sovol Zero boards</span>
-          <span class="chip">BTT Manta M8P V2.0</span>
-          <span class="chip">BTT Octopus V1.1</span>
-          <span class="chip">BTT EBB36</span>
-          <span class="chip">BTT SKR Pico</span>
+          <span class="chip ok">Sovol Zero main + toolhead</span>
+          <span class="chip ok ">BTT Manta M8P V2.0</span>
+          <span class="chip ok">BTT EBB36</span>
+          <span class="chip ok">BTT SKR Pico</span>
+          <span class="chip next">BTT Octopus V1.1</span>
         </div>
       </div>
       <div class="card">
         <h3>Not there yet</h3>
-        <p>Cartesian and CoreXY only: no delta. Input shaping, pressure advance, bed mesh and flashing from the browser are built and still being tested on real hardware. Extensions are designed, not built.</p>
+        <p>Cartesian and CoreXY only: no Delta, CrossXY, etc.</p>
         <a class="more" href="https://vvuk.github.io/kiseki/user/14-hardware-status.html">Hardware status</a>
       </div>
     </div>
