@@ -404,3 +404,11 @@ footer p { max-width: 520px; margin-top: 12px; }
   html { scroll-behavior: auto; }
   .btn, .more::after { transition: none; }
 }
+
+/* The Kiseki side of the stack: one box, everything inside it. */
+.stack-one { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 40px 30px; }
+.stack-brand { display: flex; align-items: center; gap: 16px; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.stack-brand img { width: 56px; height: 56px; }
+.stack .stack-parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 30rem; }
+.stack .stack-parts li { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.86rem; background: rgba(14, 20, 27, 0.55); border: 1px solid rgba(70, 214, 200, 0.18); color: var(--ink-2); }
+.stack-one .stack-foot { margin-top: 0; }

@@ -6,12 +6,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kiseki: the whole 3D printer stack in one project</title>
-<meta name="description" content="Kiseki is firmware, host software, a web interface, a touchscreen interface, a terminal interface, a config editor and a flashing tool for 3D printers, built together in Rust and installed with one command. Try it beside Klipper and switch back any time.">
+<title>Kiseki: your entire 3D printer stack</title>
+<meta name="description" content="Kiseki is host software and firmware for 3D printers, with web, touchscreen and terminal interfaces, a configuration editor and firmware updates included. All of it is designed as one, in safe and fast Rust, and installed with one command.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e141b">
-<meta property="og:title" content="Kiseki: the whole 3D printer stack in one project">
-<meta property="og:description" content="Firmware, host, web, touchscreen and terminal interfaces, configuration and flashing, built together in Rust. Try it beside Klipper and switch back any time.">
+<meta property="og:title" content="Kiseki: your entire 3D printer stack, designed as one">
+<meta property="og:description" content="Host software and firmware for 3D printers, with web, touchscreen and terminal interfaces, a configuration editor and firmware updates included. Designed as one, in Rust.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="site/img/card.jpg">
 <link rel="icon" type="image/png" href="site/img/favicon.png">
@@ -46,9 +46,9 @@
 <div class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <a class="pill" href="klipper.html"><b>Klipper user?</b> Try Kiseki without giving anything up &rarr;</a>
-      <h1>Your whole printer stack. <em>One project.</em></h1>
-      <p class="lede">Kiseki is firmware, host software, a web interface, a touchscreen interface, a terminal interface, a config editor and a flashing tool for 3D printers. All of it is designed together, written in Rust, and installed with one command.</p>
+      <a class="pill" href="klipper.html"><b>Klipper user?</b> Try Kiseki today, with an easy way back &rarr;</a>
+      <h1>Your entire 3D printer stack, <em>unified.</em></h1>
+      <p class="lede">Kiseki is host software and firmware for 3D printers, with batteries included: input shaping, eddy sensors, load cells, web, touchscreen and terminal interfaces, a configuration editor and firmware updates: all in one place. Each component is designed to work with the others, in safe and fast Rust. It checks your setup before anything moves, and when something is wrong, it tells you what and why. Oh, and it's extensible with plugins if something isn't available.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#try">Try it in five minutes</a>
         <a class="btn btn-ghost" href="klipper.html">Coming from Klipper</a>
@@ -86,8 +86,8 @@
   <div class="wrap">
     <div class="head center">
       <span class="eyebrow">Batteries included</span>
-      <h2>Stop assembling your printer's software.</h2>
-      <p>A Klipper printer usually runs several projects at once, each with its own installer, config file, release schedule and bug tracker. When something breaks, you first have to find out which one. Kiseki is one project with one version, and every part of it is tested against the others.</p>
+      <h2>Everything your printer runs, in one install.</h2>
+      <p>Maintaining an enthusiast 3D printer can be a hassle: multiple repositories, multiple configs, multiple bug trackers. Manually juggling firmware compilations using the best interface the 90's can offer. Kiseki builds and tests all the key components together.</p>
     </div>
 
     <div class="stack">
@@ -105,16 +105,10 @@
         <p class="stack-foot">Each configured in its own file and format, and updated on its own.</p>
       </div>
       <div class="stack-arrow" aria-hidden="true">&rarr;</div>
-      <div class="stack-col stack-new">
-        <h3>Kiseki</h3>
-        <ul>
-          <li><code>ks-printer</code> <span>host, API, web interface, config editor</span></li>
-          <li><code>firmware</code> <span>built from the same source and types as the host</span></li>
-          <li><code>ks-gui</code> <span>touchscreen interface</span></li>
-          <li><code>ks-tui</code> <span>terminal interface</span></li>
-          <li><code>ks-fw</code> <span>builds and flashes every board</span></li>
-          <li><code>ks</code> <span>command line and G-code console</span></li>
-          <li><code>--sim</code> <span>a simulator for every printer</span></li>
+      <div class="stack-col stack-new stack-one">
+        <div class="stack-brand"><img src="site/img/logo.png" alt="" width="56" height="56">Kiseki</div>
+        <ul class="stack-parts" aria-label="Included">
+          <li>Host</li><li>Firmware</li><li>API</li><li>Front Ends</li><li>Config editor</li><li>Firmware builds and flashing</li><li>Simulator</li>
         </ul>
         <p class="stack-foot">One install command. One config file. One version number.</p>
       </div>
@@ -123,18 +117,18 @@
     <div class="grid g3" style="margin-top:56px">
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
-        <h3>Features are built in</h3>
-        <p>Eddy probe homing and calibration, bed mesh, Z tilt, input shaping, pressure advance, resonance measurement, object exclusion, macros and a camera view are part of Kiseki. You do not hunt for a plugin.</p>
+        <h3>Familiar features</h3>
+        <p>Input shaping, pressure advance, resonance measurement, Eddy probing, load cells, bed mesh, Z tilt, object exclusion, macros and a camera view are all there.</p>
       </div>
       <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
-        <h3>One API under everything</h3>
-        <p>The web page, the touchscreen, the terminal, the command line and G-code all use the same typed API in the daemon. What one front end can do, the others can do.</p>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.500v.010"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>Errors that explain themselves</h3>
+        <p>A typo in the config, a board with the wrong firmware, a move a motor cannot make: each is refused with what went wrong, where, and what to do about it. Nothing is silently skipped.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg></div>
         <h3>Host and firmware cannot drift</h3>
-        <p>Both are compiled from the same message types. A hash of the protocol is built into each side, and the host refuses a board that does not match, with a message that says what to flash.</p>
+        <p>Kiseki manages firmware compilation and flashing directly: from the command line or the web interface. Clear instructions and errors guide you.</p>
       </div>
     </div>
   </div>
@@ -145,8 +139,8 @@
   <div class="wrap">
     <div class="head center">
       <span class="eyebrow">Interfaces</span>
-      <h2>Browser, touchscreen or terminal. They all come with it.</h2>
-      <p>Every front end ships in the same release and shows the same printer. An emergency stop is on every screen of every one of them.</p>
+      <h2>Browser, touchscreen or terminal: your choice.</h2>
+      <p>Every front end ships in the same release and uses the same typed API in the daemon, so what one can do, the others can do. Want to build your own? <a href="https://vvuk.github.io/kiseki/dev/09-host.html#the-api">The API is public.</a></p>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Front ends" data-tabs hidden>
@@ -161,11 +155,9 @@
         <h3>The web interface</h3>
         <p>Served by the printer daemon itself. Open <code>http://printer:8780</code> and it is there: no second server to install, nothing to connect.</p>
         <ul class="ticks">
-          <li>A dashboard of panels you arrange and resize, each with a basic and an advanced form</li>
-          <li>Job control, live tuning, heaters, files, macros, the console</li>
-          <li>Click an object on the bed to stop printing it</li>
-          <li>A layout made for phones, not a shrunken desktop page</li>
-          <li>Controls that cannot act right now say why</li>
+          <li>Infinitely customizable: move and resize the panels as you wish</li>
+          <li>A dedicated phone layout, not a shrunken desktop page</li>
+          <li>Clear instructions</li>
         </ul>
         <a class="more" href="https://vvuk.github.io/kiseki/user/07-web-interface.html">The web interface</a>
       </div>
@@ -181,8 +173,7 @@
         <p>The Monitor tab shows what the printer is doing underneath, live: how much motion each board has queued, link timing, step rates per motor, the toolhead's path and speed.</p>
         <ul class="ticks">
           <li>Find out whether a stutter came from the link, the host or the planner</li>
-          <li>Record a session and replay it later</li>
-          <li>The same feed drives <code>ks monitor</code> in a terminal</li>
+          <li>Record a session and replay or analyze it later</li>
         </ul>
         <a class="more" href="https://vvuk.github.io/kiseki/user/07-web-interface.html#the-monitor-tab">The Monitor tab</a>
       </div>
@@ -192,12 +183,10 @@
     <div class="panel" id="p-touch" role="tabpanel" aria-labelledby="t-touch">
       <div class="panel-copy">
         <h3>The touchscreen</h3>
-        <p><code>ks-gui</code> draws straight to the Linux framebuffer. It needs no desktop, no X server and no browser, so it starts fast and runs on a small computer.</p>
+        <p><code>ks-gui</code> is built for lightweight touchscreens. It needs no X server and no browser, so it starts fast and runs on a small computer.</p>
         <ul class="ticks">
           <li>Layouts from a 160 px status display to a 1920 px strip, chosen from the display's size</li>
-          <li>Print, move, heat, tune, calibrate and run macros by touch</li>
-          <li>Rotation, backlight dimming and a two-tap stop</li>
-          <li>Runs on the built-in screen of a Sovol SV06 ACE</li>
+          <li>Configurable displays</li>
         </ul>
         <a class="more" href="https://vvuk.github.io/kiseki/user/17-touchscreen-interface.html">The touchscreen interface</a>
       </div>
@@ -217,10 +206,9 @@
     <div class="panel" id="p-term" role="tabpanel" aria-labelledby="t-term">
       <div class="panel-copy">
         <h3>The terminal</h3>
-        <p><code>ks tui</code> is the whole printer over SSH: panels, charts, files, calibration and the console, with mouse support and a stop on Ctrl-\ pressed twice.</p>
+        <p><code>ks tui</code> is the whole printer over SSH: panels, charts, files, calibration and the console.</p>
         <ul class="ticks">
           <li>Three columns in a wide terminal, one panel at a time in 80 x 24</li>
-          <li>Every key that works now is in the footer; one that does not says why</li>
           <li><code>ks</code> does the same from scripts: <code>ks status</code>, <code>ks print</code>, <code>ks console</code></li>
         </ul>
         <a class="more" href="https://vvuk.github.io/kiseki/user/08-terminal-interface.html">The terminal interface</a>
@@ -238,48 +226,51 @@
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">Configuration</span>
-      <h2>A config that tells you when it is wrong.</h2>
-      <p>Kiseki's config is strict, small and layered. You say what is special about your printer, and Kiseki checks every line of it before a motor or a heater is touched.</p>
+      <h2>One configuration, with error checking built in.</h2>
+      <p>A single printer config drives everything. The daemon reads it to run the printer, and <code>ks-fw</code> reads it to build and flash the firmware for every board. Everything in it is defined, checked and verified before a motor or a heater is touched.</p>
     </div>
 
     <div class="split">
       <div>
-        <h3>Start from your printer, write only what differs</h3>
-        <p>Kiseki ships configs for the printers it runs on. Yours includes one and overrides what belongs to your machine. This is a complete config for a Sovol Zero.</p>
-        <p>Boards are described once, in a <em>board file</em> that the firmware and the host share. Your config names things as the board's silkscreen does: <code>main:HE0</code>, <code>toolhead:PART-FAN</code>. The chip's pin numbers, polarities and pull-ups are not your problem.</p>
+        <h3>Assemble your printer from boards</h3>
+        <p>A <em>board file</em> describes one kind of controller board: its chip, which pin leads to which connector, and what sits in between. Kiseki ships board files for boards such as the BTT EBB36, Manta M8P, Octopus and SKR Mini E3. For any other board with a supported chip, write your own, and Setup in the browser helps you do it.</p>
+        <p>Your printer config names its boards, then says what is plugged into each connector, by the names on the board's silkscreen: <code>main:HE0</code>, <code>tool:FAN1</code>. Then it defines what the printer can do: its axes, limits, probe, macros and tuning. Pin numbers, polarities and pull-ups are the board file's business, not yours.</p>
         <ul class="ticks">
-          <li><code>include</code> another config, then change or <code>remove</code> any part of it</li>
-          <li>Calibration results are saved to their own file. Kiseki never rewrites your config</li>
-          <li>Firmware options come from the config too. There is no build menu to fill in</li>
+          <li>Start from a config Kiseki ships for your printer, <code>include</code> it, and change or <code>remove</code> any part of it</li>
+          <li>The same files build each board's firmware: chip, clock, pins, link and options. There is no build menu to fill in</li>
         </ul>
         <a class="more" href="https://vvuk.github.io/kiseki/user/03-printer-configuration.html">Printer configuration</a>
       </div>
       <div>
         <div class="code">
-          <div class="code-bar"><span>~/.config/kiseki/printer.kdl</span><span>the whole file</span></div>
-<pre><span class="k">format-version</span> <span class="n">1</span>
-<span class="k">include</span> <span class="s">"printers/sovol-zero.kdl"</span>
-<span class="k">device</span> <span class="s">"main"</span> { <span class="k">link</span> <span class="s">"usb"</span> <span class="t">id</span>=<span class="s">"my-zero"</span>; }</pre>
-        </div>
-        <div class="code">
-          <div class="code-bar"><span>a heater, a fan and a stepper</span><span>KDL</span></div>
-<pre><span class="k">heater</span> <span class="s">"hotend"</span> <span class="t">output</span>=<span class="s">"main:HE0"</span> <span class="t">sensor</span>=<span class="s">"main:TH0"</span> {
+          <div class="code-bar"><span>a Voron Trident: Manta M8P and EBB36</span><span>KDL</span></div>
+<pre><span class="k">device</span> <span class="s">"main"</span> <span class="t">board</span>=<span class="s">"btt-manta-m8p-v2.0"</span> {
+    <span class="k">link</span> <span class="s">"usb"</span> <span class="t">id</span>=<span class="s">"trident-manta"</span>
+}
+<span class="k">device</span> <span class="s">"tool"</span> <span class="t">board</span>=<span class="s">"btt-ebb36-v1.2"</span> {
+    <span class="k">link</span> <span class="s">"can"</span> <span class="t">interface</span>=<span class="s">"can0"</span> <span class="t">id</span>=<span class="s">"trident-ebb36"</span>
+}
+
+<span class="k">heater</span> <span class="s">"hotend"</span> <span class="t">output</span>=<span class="s">"tool:HE0"</span> <span class="t">sensor</span>=<span class="s">"tool:TH0"</span> {
     <span class="k">max-temp</span> <span class="n">275</span>
     <span class="k">max-target</span> <span class="n">260</span>
 }
-<span class="k">fan</span> <span class="s">"part"</span> <span class="t">output</span>=<span class="s">"main:FAN0"</span>
-<span class="k">stepper</span> <span class="s">"stepper-x"</span> <span class="t">motor</span>=<span class="s">"main:X"</span> {
-    <span class="k">rotation-distance</span> <span class="n">40</span>
-    <span class="k">microsteps</span> <span class="n">16</span>
-    <span class="k">run-current</span> <span class="n">0.58</span>   <span class="c">// amperes</span>
-}</pre>
+<span class="k">heater</span> <span class="s">"bed"</span> <span class="t">output</span>=<span class="s">"main:HE0"</span> <span class="t">sensor</span>=<span class="s">"main:TB"</span>
+<span class="k">fan</span> <span class="s">"part"</span> <span class="t">output</span>=<span class="s">"tool:FAN2"</span>
+<span class="k">fan</span> <span class="s">"hotend-fan"</span> <span class="t">output</span>=<span class="s">"tool:FAN1"</span> { <span class="k">heater</span> <span class="s">"hotend"</span>; }</pre>
+        </div>
+        <div class="code">
+          <div class="code-bar"><span>or start from a printer Kiseki ships</span><span>the whole file</span></div>
+<pre><span class="k">format-version</span> <span class="n">1</span>
+<span class="k">include</span> <span class="s">"printers/sovol-zero.kdl"</span>
+<span class="k">device</span> <span class="s">"main"</span> { <span class="k">link</span> <span class="s">"usb"</span> <span class="t">id</span>=<span class="s">"my-zero"</span>; }</pre>
         </div>
       </div>
     </div>
 
     <div class="split flip">
       <div>
-        <h3>Mistakes are errors, with the line and a fix</h3>
+        <h3>Checked before it runs, with the line and a fix</h3>
         <p>A name the loader does not know is an error, never something it skips, so a typo cannot silently turn a setting off. Each error gives the file, line and column, and suggests what you probably meant.</p>
         <p>The checks know your board. A heater output named as an endstop, a socket the board does not have, a target above the heater's limit: all are caught when the config loads, with the board's real names in the message.</p>
         <ul class="ticks">
@@ -343,11 +334,10 @@
         <h3>One command for every board</h3>
         <p><code>ks-fw flash</code> reads the config, builds what each board needs and flashes it: through Katapult over USB or CAN, the RP2040's ROM bootloader, or a debug probe. It picks the method from the board file.</p>
         <ul class="ticks">
-          <li>No build menu: chip, clock, pins, link and options come from the board file and your config</li>
           <li><code>--dry-run</code> shows the plan and touches nothing</li>
-          <li>Refuses a board whose motors are moving, the wrong board, and an image that would overwrite your bootloader</li>
+          <li>Refuses the wrong board, and an image that would overwrite your bootloader</li>
           <li>Succeeds only when the board comes back and reports the image just written</li>
-          <li>A Pi too slow to build? Another computer builds the images and sends them over</li>
+          <li>A Pi too slow to build? Use the remote build functionality to build on another computer</li>
         </ul>
         <a class="more" href="https://vvuk.github.io/kiseki/user/05-flashing.html">Flashing</a>
       </div>
@@ -372,7 +362,6 @@
       </div>
       <ul class="ticks">
         <li><strong>Flash&hellip;</strong> runs the same tool from the page: it shows the plan first and asks you to type the board's name</li>
-        <li>It refuses while a print is running or a heater is hot</li>
         <li>A board with the wrong firmware is refused at start-up with a clear reason, never driven anyway</li>
         <li>Change an option in the config and the page shows which boards now need a flash</li>
       </ul>
@@ -388,27 +377,12 @@
 <section id="safety">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow">Robust by design</span>
-      <h2>The firmware keeps the printer safe on its own.</h2>
-      <p>A printer is a heater and a set of motors run by a computer that can crash. Kiseki's firmware enforces its safety rules by itself, whatever the host does, and reports a problem as a named fault with a plain explanation.</p>
+      <span class="eyebrow">Safety and correctness</span>
+      <h2>Safe on its own. Clear when something is wrong.</h2>
+      <p>A printer is a heater and a set of motors run by a computer that can crash. Kiseki's firmware enforces its safety rules by itself, whatever the host does. Host and board check each other's work, and every problem is reported by name, with a plain explanation of what happened and what to do next.</p>
     </div>
 
-    <div class="table-card">
-      <table class="rx">
-        <thead><tr><th>What happens</th><th>What the board does, without the host</th></tr></thead>
-        <tbody>
-          <tr><td>The host program hangs or is killed</td><td>Every heater command carries a 2-second deadline. With no new one, the heaters go off. After 5 seconds of silence motion stops and the motors are released.</td></tr>
-          <tr><td>The USB cable is pulled</td><td>Motion and heaters stop at once.</td></tr>
-          <tr><td>A thermistor breaks, shorts, jumps or freezes</td><td>A sensor fault within half a second. All heaters off.</td></tr>
-          <tr><td>A heater is on but its temperature does not rise</td><td>Fault <code>HeatingStalled</code>. All heaters off.</td></tr>
-          <tr><td>The hotend is hot and the host is gone</td><td>The board keeps the hotend fan running by its own rule.</td></tr>
-          <tr><td>The firmware itself crashes</td><td>Heater, fan, motor enable and step pins are forced inactive, and the hardware watchdog resets the chip. An image without a watchdog refuses to heat.</td></tr>
-          <tr><td>Power-on or reset</td><td>Nothing is energised until the host asks: drivers disabled and heaters off from the first instructions.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="grid g3" style="margin-top:28px">
+    <div class="grid g3">
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.500v.010"/><path d="M10.300 3.900L2.500 17.500a2 2 0 0 0 1.700 3h15.600a2 2 0 0 0 1.700-3L13.700 3.900a2 2 0 0 0-3.400 0z"/></svg></div>
         <h3>Faults you can read and clear</h3>
@@ -426,7 +400,7 @@
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.010M3 12h.010M3 18h.010"/></svg></div>
-        <h3>Messages written for people</h3>
+        <h3>Errors written for people</h3>
         <p>Refusals say what was refused and why: <code class="wrap">stepper-z needs 120000 microsteps/s, the device emits at most 119566</code>. A control that is off tells you what would turn it on.</p>
       </div>
       <div class="card">
@@ -441,7 +415,7 @@
       </div>
     </div>
 
-    <p class="note"><strong>Plainly:</strong> these reactions run on the simulator with every change to the code, but few have yet been provoked on a real board. Kiseki is young. Do not leave a printer running it unattended, and fit a thermal fuse to every heater. <a href="https://vvuk.github.io/kiseki/user/02-safety-and-limits.html">Safety and limits</a> says exactly what is and is not protected.</p>
+    <p class="note"><strong>Plainly:</strong> the firmware's safety reactions are tested on the simulator with every change to the code, and testing on real boards is ongoing. Kiseki is young. Do not leave a printer running it unattended, and fit a thermal fuse to every heater. <a href="https://vvuk.github.io/kiseki/user/02-safety-and-limits.html">Safety and limits</a> says exactly what is and is not protected.</p>
   </div>
 </section>
 
@@ -484,7 +458,7 @@ X:50.0000 Y:50.0000 Z:4.0004 E:0.0000
     <div class="head center">
       <span class="eyebrow">Get started</span>
       <h2>Try it this weekend. Switch back whenever you like.</h2>
-      <p>Kiseki installs beside Klipper, in its own directories, and uses the Katapult bootloader your boards may already have. Moving a board between Klipper and Kiseki is a flash in either direction, and nothing on the board or the Pi is lost.</p>
+      <p>If you run Klipper today, Kiseki installs beside it, in its own directories, and uses the Katapult bootloader your boards may already have. Moving a board between Klipper and Kiseki is a flash in either direction, and nothing on the board or the Pi is lost.</p>
     </div>
 
     <div class="grid g3 steps">
@@ -529,13 +503,14 @@ usb-Kiseki_... bootloader
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">Where it stands</span>
-      <h2>Young, printing, and honest about it.</h2>
-      <p>Kiseki is new software for people who like to try new things. Two printers print with it today. Everything on this page is built and runs on the simulator, but not all of it has run on a real machine yet, and the documentation says which parts have.</p>
+      <h2>Young, evolving, and open about it.</h2>
+      <p>Kiseki is a young project, and it is moving quickly. It has been tested on a limited number of printers, and many of its capabilities are still under development and testing. The documentation says where each part stands.</p>
+      <p>You can help. Run it on your printer, report what works and what does not, and add your board or printer to the list. <a href="https://discord.gg/E65Nm6PwWa">Join the Discord</a> or <a href="https://github.com/vvuk/kiseki">open an issue on GitHub</a>.</p>
     </div>
     <div class="status-grid">
       <div class="card">
         <h3>Printers</h3>
-        <p>Printing today, with more on the bench.</p>
+        <p>Tested so far, with more in progress.</p>
         <div class="chips">
           <span class="chip ok">Sovol Zero</span>
           <span class="chip ok">Ender 3, SKR Mini E3 V3</span>
@@ -558,7 +533,7 @@ usb-Kiseki_... bootloader
       </div>
       <div class="card">
         <h3>Not there yet</h3>
-        <p>Cartesian and CoreXY only: no delta. Input shaping, pressure advance, bed mesh and flashing from the browser are built but not yet proven on real hardware. Extensions are designed, not built.</p>
+        <p>Cartesian and CoreXY only: no delta. Input shaping, pressure advance, bed mesh and flashing from the browser are built and still being tested on real hardware. Extensions are designed, not built.</p>
         <a class="more" href="https://vvuk.github.io/kiseki/user/14-hardware-status.html">Hardware status</a>
       </div>
     </div>
@@ -569,7 +544,7 @@ usb-Kiseki_... bootloader
 <div class="cta">
   <div class="wrap">
     <h2>See it run before you decide anything.</h2>
-    <p>The simulator takes five minutes and no hardware. If you like what you see, your printer is an afternoon away, and Klipper stays one flash behind you.</p>
+    <p>The simulator takes five minutes and no hardware. If you like what you see, your printer is an afternoon away, and your current firmware stays one flash away.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="https://vvuk.github.io/kiseki/user/01-getting-started.html">Get started</a>
       <a class="btn btn-ghost" href="https://discord.gg/E65Nm6PwWa">Join the Discord</a>
@@ -584,7 +559,7 @@ usb-Kiseki_... bootloader
   <div class="wrap">
     <div>
       <a class="brand" href="index.html"><img src="site/img/logo.png" alt="" width="34" height="34">Kiseki</a>
-      <p>3D printer firmware and control software in Rust. Open source under the Mozilla Public License 2.0. Written without reading Klipper's code; not affiliated with the Klipper project.</p>
+      <p>3D printer firmware and control software in Rust. Open source under the Mozilla Public License 2.0.</p>
     </div>
     <nav aria-label="Links">
       <a href="https://vvuk.github.io/kiseki/user/index.html">User guide</a>

@@ -41,8 +41,8 @@ The site describes Kiseki as it is, as the guides do. Every claim on it
 must be true of the code and be found in a guide.
 
 * A feature that is built but has not run on a real printer is not shown
-  as proven. The "Where it stands" section and the note under the safety
-  table say what has not, and `klipper.html` answers plainly whether
+  as proven. The "Where it stands" section and the note at the end of
+  the safety section say what has not, and `klipper.html` answers plainly whether
   Kiseki is ready for a printer someone depends on. Change these when
   the guide's Hardware status chapter changes.
 * What it says about Klipper is general knowledge, kept broad, as in the
