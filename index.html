@@ -54,7 +54,7 @@
     <div class="hero-copy">
       <a class="pill" href="klipper.html"><b>Klipper user?</b> Try Kiseki today, with an easy way back &rarr;</a>
       <h1>Your entire 3D printer stack, <em>unified.</em></h1>
-      <p class="lede">Kiseki is host software and firmware for 3D printers, with batteries included: input shaping, eddy sensors, load cells, web, touchscreen and terminal interfaces, a configuration editor and firmware updates: all in one place. Each component is designed to work with the others, in safe and fast Rust. It checks your setup before anything moves, and when something is wrong, it tells you what and why. Oh, and it's extensible with plugins if something isn't available.</p>
+      <p class="lede">Kiseki is host software and firmware for 3D printers, with batteries included: web, touchscreen, and terminal interfaces, input shaping, eddy sensors, load cells, configuration editor and firmware updates: all in one place. Each component is designed to work with the others, in safe and fast Rust. It checks your setup before anything moves, and when something is wrong, it tells you what and why. It's extensible with plugins if something isn't available.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#try">Try it in five minutes</a>
         <a class="btn btn-ghost" href="klipper.html">Coming from Klipper</a>
@@ -93,7 +93,7 @@
     <div class="head center">
       <span class="eyebrow">Batteries included</span>
       <h2>Everything your printer runs, in one install.</h2>
-      <p>Maintaining an enthusiast 3D printer can be a hassle: multiple repositories, multiple configs, multiple bug trackers. Manually juggling firmware compilations using the best interface the 90's can offer. Kiseki builds and tests all the key components together.</p>
+        <p>Build and run everything together with a clean configuration and interface.</p>
     </div>
 
     <div class="stack">
@@ -116,7 +116,7 @@
         <ul class="stack-parts" aria-label="Included">
           <li>Host</li><li>Firmware</li><li>API</li><li>Front Ends</li><li>Config editor</li><li>Firmware builds and flashing</li><li>Simulator</li>
         </ul>
-        <p class="stack-foot">One install command. One config file. One version number.</p>
+        <p class="stack-foot">One install command. One config file.</p>
       </div>
     </div>
 
@@ -124,7 +124,7 @@
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
         <h3>Familiar features</h3>
-        <p>Input shaping, pressure advance, resonance measurement, Eddy probing, load cells, bed mesh, Z tilt, object exclusion, macros and a camera view are all there.</p>
+        <p>Input shaping, pressure advance, resonance measurement, Eddy probing, load cells, bed mesh, Z tilt, object exclusion, macros.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.500v.010"/><circle cx="12" cy="12" r="9"/></svg></div>
@@ -146,7 +146,7 @@
     <div class="head center">
       <span class="eyebrow">Interfaces</span>
       <h2>Browser, touchscreen or terminal: your choice.</h2>
-      <p>Every front end ships in the same release and uses the same typed API in the daemon, so what one can do, the others can do. Want to build your own? <a href="https://vvuk.github.io/kiseki/dev/09-host.html#the-api">The API is public.</a></p>
+      <p>Every front end ships in the same release and uses the same API, so what one can do, the others can do. Want to build your own? <a href="https://vvuk.github.io/kiseki/dev/09-host.html#the-api">Use the API.</a></p>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Front ends" data-tabs hidden>
@@ -159,7 +159,6 @@
     <div class="panel" id="p-web" role="tabpanel" aria-labelledby="t-web">
       <div class="panel-copy">
         <h3>The web interface</h3>
-        <p>Served by the printer daemon itself. Open <code>http://printer:8780</code> and it is there: no second server to install, nothing to connect.</p>
         <ul class="ticks">
           <li>Infinitely customizable: move and resize the panels as you wish</li>
           <li>A dedicated phone layout, not a shrunken desktop page</li>
@@ -233,7 +232,7 @@
     <div class="head">
       <span class="eyebrow">Configuration</span>
       <h2>One configuration, with error checking built in.</h2>
-      <p>A single printer config drives everything. The daemon reads it to run the printer, and <code>ks-fw</code> reads it to build and flash the firmware for every board. Everything in it is defined, checked and verified before a motor or a heater is touched.</p>
+      <p>A single printer config drives everything, both to run the printer and to build and flash the firmware for every device. Everything in it is defined, checked and verified before a motor or a heater is touched.</p>
     </div>
 
     <div class="split">
@@ -309,7 +308,7 @@
         <a class="more" href="https://vvuk.github.io/kiseki/user/07-web-interface.html#setup-the-config-editor">Setup</a>
       </div>
       <ul class="ticks">
-        <li>Every part of the printer as a card, with its errors and warnings on it</li>
+        <li>Every part of the printer presented as a card, with its errors and warnings on it</li>
         <li>Pickers that know your board's sockets, and which are already used</li>
         <li>Comments and layout of the file are kept when a form changes a value</li>
         <li>A backup of every save, with a diff and a way back</li>
@@ -393,12 +392,12 @@
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.500v.010"/><path d="M10.300 3.900L2.500 17.500a2 2 0 0 0 1.700 3h15.600a2 2 0 0 0 1.700-3L13.700 3.900a2 2 0 0 0-3.400 0z"/></svg></div>
         <h3>Faults you can read and clear</h3>
-        <p>A fault has a name and a reason, stops the machine, turns the heaters off and latches. Fix the cause and <code>recover</code>. There is no firmware restart to do, and a faulted board stays on the link, so you can still inspect it and reflash it.</p>
+        <p>A fault has a name and a reason, stops the machine, turns the heaters off and latches. Fix the cause and <code>recover</code>. A faulted board stays on the link, so you can still inspect it.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div>
         <h3>An emergency stop that stays stopped</h3>
-        <p>The stop is on every screen of every front end. It is a latch in the daemon, kept on disk across restarts, and only an explicit <code>recover</code> clears it.</p>
+        <p>The stop is on every screen of every front end. It kept across restarts, and only an explicit <code>recover</code> clears it.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg></div>
@@ -421,8 +420,6 @@
         <p>The board's logic is one library that the firmware and the simulator both run. Every change is tested on whole simulated printers, with clock drift, link delay and jitter added.</p>
       </div>
     </div>
-
-    <p class="note"><strong>Plainly:</strong> the firmware's safety reactions are tested on the simulator with every change to the code, and testing on real boards is ongoing. Kiseki is young. Do not leave a printer running it unattended, and fit a thermal fuse to every heater. <a href="https://vvuk.github.io/kiseki/user/02-safety-and-limits.html">Safety and limits</a> says exactly what is and is not protected.</p>
   </div>
 </section>
 
@@ -433,7 +430,8 @@
       <div>
         <span class="eyebrow">Simulator</span>
         <h2 style="margin:14px 0 18px">A whole printer on your laptop.</h2>
-        <p>Add <code>--sim</code> to any printer config and Kiseki runs it on simulated boards that execute the same logic as the real firmware. The web interface, the touchscreen, the terminal and the API cannot tell the difference.</p>
+        <p>Add <code>--sim</code> to any printer config and Kiseki runs it on simulated boards that execute the same logic as the real firmware.
+                The web interface, the touchscreen, the terminal and the API cannot tell the difference.</p>
         <ul class="ticks">
           <li>Look around before you flash anything</li>
           <li>Test a config change, a macro or a start G-code without risking a nozzle</li>
